@@ -32,6 +32,13 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { DocumentInitParameters } from 'pdfjs-dist/types/src/display/api.js';
 import type {
   ClassName,
+  ColumnCount,
+  ColumnGap,
+  ColumnRule,
+  ColumnRuleColor,
+  ColumnRuleStyle,
+  ColumnRuleWidth,
+  ColumnWidth,
   DocumentCallback,
   DocumentContextType,
   DocumentRenderProps,
@@ -72,6 +79,63 @@ export type DocumentProps = {
    * @example ['custom-class-name-1', 'custom-class-name-2']
    */
   className?: ClassName;
+  /**
+   * Number of columns to display pages in. When set, enables CSS multi-column layout for the document container.
+   *
+   * @example 2
+   * @example 'auto'
+   */
+  columnCount?: ColumnCount;
+  /**
+   * Gap between columns when using multi-column layout.
+   *
+   * @default 'normal'
+   * @example 20
+   * @example '1em'
+   * @example 'normal'
+   */
+  columnGap?: ColumnGap;
+  /**
+   * Rule (border) between columns. Shorthand for column-rule-width, column-rule-style, and column-rule-color.
+   *
+   * @example '1px solid black'
+   * @example '3px dotted #ccc'
+   */
+  columnRule?: ColumnRule;
+  /**
+   * Color of the rule between columns.
+   *
+   * @example 'black'
+   * @example '#cccccc'
+   * @example 'rgb(0, 0, 0)'
+   */
+  columnRuleColor?: ColumnRuleColor;
+  /**
+   * Style of the rule between columns.
+   *
+   * @default 'none'
+   * @example 'solid'
+   * @example 'dotted'
+   * @example 'dashed'
+   */
+  columnRuleStyle?: ColumnRuleStyle;
+  /**
+   * Width of the rule between columns.
+   *
+   * @default 'medium'
+   * @example 'thin'
+   * @example '1px'
+   * @example 3
+   */
+  columnRuleWidth?: ColumnRuleWidth;
+  /**
+   * Width of columns when using multi-column layout.
+   *
+   * @example 200
+   * @example '300px'
+   * @example 'auto'
+   */
+  columnWidth?: ColumnWidth;
   /**
    * What the component should display in case of an error.
    *
@@ -252,6 +316,13 @@ const Document: React.ForwardRefExoticComponent<
   {
     children,
     className,
+    columnCount,
+    columnGap,
+    columnRule,
+    columnRuleColor,
+    columnRuleStyle,
+    columnRuleWidth,
+    columnWidth,
     error = 'Failed to load PDF file.',
     externalLinkRel,
     externalLinkTarget,
@@ -636,11 +707,51 @@ const Document: React.ForwardRefExoticComponent<
     return renderChildren();
   }
 
+  // Helper function to format multi-column CSS values
+  const formatColumnValue = (value: number | string | undefined): string | number | undefined => {
+    if (typeof value === 'number') {
+      return `${value}px`;
+    }
+    return value;
+  };
+
+  // Build multi-column styles
+  const multiColumnStyles: React.CSSProperties = {};
+
+  if (columnCount !== undefined) {
+    multiColumnStyles.columnCount = columnCount;
+  }
+
+  if (columnWidth !== undefined) {
+    multiColumnStyles.columnWidth = formatColumnValue(columnWidth);
+  }
+
+  if (columnGap !== undefined) {
+    multiColumnStyles.columnGap = formatColumnValue(columnGap);
+  }
+
+  if (columnRule !== undefined) {
+    multiColumnStyles.columnRule = columnRule;
+  }
+
+  if (columnRuleWidth !== undefined) {
+    multiColumnStyles.columnRuleWidth = formatColumnValue(columnRuleWidth);
+  }
+
+  if (columnRuleStyle !== undefined) {
+    multiColumnStyles.columnRuleStyle = columnRuleStyle;
+  }
+
+  if (columnRuleColor !== undefined) {
+    multiColumnStyles.columnRuleColor = columnRuleColor;
+  }
+
   return (
     <div
       className={clsx('react-pdf__Document', className)}
       // Assertion is needed for React 18 compatibility
       ref={inputRef as React.Ref<HTMLDivElement>}
+      style={multiColumnStyles}
       {...eventProps}
     >
       {renderContent()}

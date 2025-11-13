@@ -16,6 +16,13 @@ export type { DocumentProps } from './Document.js';
 export type { OutlineProps } from './Outline.js';
 export type { PageProps } from './Page.js';
 export type {
+  ColumnCount,
+  ColumnGap,
+  ColumnRule,
+  ColumnRuleColor,
+  ColumnRuleStyle,
+  ColumnRuleWidth,
+  ColumnWidth,
   PasswordResponses as PasswordResponsesType,
   StructTreeNode,
   TextContent,

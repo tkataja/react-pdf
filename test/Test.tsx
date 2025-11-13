@@ -8,6 +8,7 @@ import './Test.css';
 import AnnotationOptions from './AnnotationOptions.js';
 import LayerOptions from './LayerOptions.js';
 import LoadingOptions from './LoadingOptions.js';
+import MultiColumnOptions from './MultiColumnOptions.js';
 import PassingOptions from './PassingOptions.js';
 import ViewOptions from './ViewOptions.js';
 import CustomRenderer from './CustomRenderer.js';
@@ -15,7 +16,19 @@ import CustomRenderer from './CustomRenderer.js';
 import { isArrayBuffer, isBlob, isBrowser, loadFromFile } from './shared/utils.js';
 
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
-import type { ExternalLinkTarget, File, PassMethod, RenderMode } from './shared/types.js';
+import type {
+  ColumnCount,
+  ColumnGap,
+  ColumnRule,
+  ColumnRuleColor,
+  ColumnRuleStyle,
+  ColumnRuleWidth,
+  ColumnWidth,
+  ExternalLinkTarget,
+  File,
+  PassMethod,
+  RenderMode,
+} from './shared/types.js';
 
 const { PDFDataRangeTransport } = pdfjs;
 
@@ -71,6 +84,13 @@ export function readAsDataURL(file: Blob): Promise<string> {
 
 export default function Test() {
   const [canvasBackground, setCanvasBackground] = useState<string>();
+  const [columnCount, setColumnCount] = useState<ColumnCount | undefined>();
+  const [columnGap, setColumnGap] = useState<ColumnGap | undefined>();
+  const [columnRule, setColumnRule] = useState<ColumnRule | undefined>();
+  const [columnRuleColor, setColumnRuleColor] = useState<ColumnRuleColor | undefined>();
+  const [columnRuleStyle, setColumnRuleStyle] = useState<ColumnRuleStyle | undefined>();
+  const [columnRuleWidth, setColumnRuleWidth] = useState<ColumnRuleWidth | undefined>();
+  const [columnWidth, setColumnWidth] = useState<ColumnWidth | undefined>();
   const [devicePixelRatio, setDevicePixelRatio] = useState<number>();
   const [displayAll, setDisplayAll] = useState(false);
   const [externalLinkTarget, setExternalLinkTarget] = useState<ExternalLinkTarget>();
@@ -193,6 +213,13 @@ export default function Test() {
   const nextPage = useCallback(() => changePage(1), [changePage]);
 
   const documentProps = {
+    columnCount,
+    columnGap,
+    columnRule,
+    columnRuleColor,
+    columnRuleStyle,
+    columnRuleWidth,
+    columnWidth,
     externalLinkTarget,
     file: fileForProps,
     options,
@@ -252,6 +279,22 @@ export default function Test() {
             setPageWidth={setPageWidth}
             setRenderMode={setRenderMode}
             setRotate={setRotate}
+          />
+          <MultiColumnOptions
+            columnCount={columnCount}
+            columnGap={columnGap}
+            columnRule={columnRule}
+            columnRuleColor={columnRuleColor}
+            columnRuleStyle={columnRuleStyle}
+            columnRuleWidth={columnRuleWidth}
+            columnWidth={columnWidth}
+            setColumnCount={setColumnCount}
+            setColumnGap={setColumnGap}
+            setColumnRule={setColumnRule}
+            setColumnRuleColor={setColumnRuleColor}
+            setColumnRuleStyle={setColumnRuleStyle}
+            setColumnRuleWidth={setColumnRuleWidth}
+            setColumnWidth={setColumnWidth}
           />
           <AnnotationOptions
             externalLinkTarget={externalLinkTarget}

@@ -73,6 +73,31 @@ export type Source =
 
 export type UnregisterPage = (pageIndex: number) => void;
 
+/* Multi-column types */
+export type ColumnCount = number | 'auto';
+
+export type ColumnWidth = number | string | 'auto';
+
+export type ColumnGap = number | string | 'normal';
+
+export type ColumnRule = string;
+
+export type ColumnRuleStyle =
+  | 'none'
+  | 'hidden'
+  | 'dotted'
+  | 'dashed'
+  | 'solid'
+  | 'double'
+  | 'groove'
+  | 'ridge'
+  | 'inset'
+  | 'outset';
+
+export type ColumnRuleWidth = number | string | 'thin' | 'medium' | 'thick';
+
+export type ColumnRuleColor = string;
+
 /* Complex types */
 export type CustomRenderer = React.FunctionComponent | React.ComponentClass;
 
